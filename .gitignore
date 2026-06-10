@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.log
+.env
+.tmp/
+tmp/
+coverage/
+.codegraph/
+.reasonix/

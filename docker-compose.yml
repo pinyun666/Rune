@@ -1,0 +1,44 @@
+version: "3.9"
+
+services:
+  cloud-agent-platform:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - LLM_BASE_URL=${LLM_BASE_URL:-https://api.openai.com/v1}
+      - LLM_MODEL=${LLM_MODEL:-gpt-4o}
+      - PORT=3000
+      - MAX_CONCURRENCY=${MAX_CONCURRENCY:-4}
+      - MAX_ITERATIONS=${MAX_ITERATIONS:-30}
+      - MAX_QUEUE_SIZE=${MAX_QUEUE_SIZE:-1000}
+      - API_KEY=${API_KEY:-}
+      - CORS_ORIGIN=${CORS_ORIGIN:-*}
+      - REQUIRE_API_KEY=${REQUIRE_API_KEY:-false}
+      - PERSISTED_STATE_PATH=/data/state.json
+      - SANDBOX_BASE_DIR=/tmp/cloud-agent-sandboxes
+    volumes:
+      - agent-data:/data
+      - agent-sandboxes:/tmp/cloud-agent-sandboxes
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000/api/health', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 2g
+        reservations:
+          cpus: "0.5"
+          memory: 512m
+
+volumes:
+  agent-data:
+  agent-sandboxes:
