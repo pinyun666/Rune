@@ -1,6 +1,10 @@
-# Rune — Cloud Agent Platform
+# Rune
 
-A production-ready autonomous agent execution platform. Users submit natural language tasks (e.g., "read this repo, find all TODOs, generate a report"), and the platform launches isolated agents that call LLMs for reasoning, invoke tools (shell commands, file I/O, web fetch), and iterate until completion.
+**写一句话，让它帮你干活。**
+
+Rune 是一个自主 Agent 运行平台。你提交一句自然语言任务——"找出所有 TODO 并生成报告"、"给这个仓库写单元测试"、"拉取最新代码然后构建部署"——Rune 会启动一个隔离沙箱中的 AI Agent，自动调用 LLM 推理、执行 Shell 命令、读写文件、搜索内容，循环迭代直到任务完成，最后返回结果。
+
+有点像 Claude Code / Devin / OpenAI Agent 的云端版本，但它是开源的。
 
 ## Architecture
 
